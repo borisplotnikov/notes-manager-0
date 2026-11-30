@@ -1,20 +1,19 @@
-import Container from "react-bootstrap/Container";
-import Card from "react-bootstrap/Card";
-import NotebookPen from "lucide-react/icons/notebook-pen";
-import Button from "react-bootstrap/Button";
-import Navbar from "react-bootstrap/Navbar";
+import { Navbar, Container, Button, Card } from "react-bootstrap";
+import { NotebookPen } from "lucide-react";
 
-function MainLayout({ title, children }) {
+function MainLayout({ openEditor, title, children }) {
   return (
     <>
-      <Navbar className="bg-body-secondary" data-bs-theme="dark">
-        <Container className="bg-body-tertiary rounded-3 py-2">
+      <Navbar>
+        <Container>
           <Navbar.Brand>
-            <NotebookPen size={32} color="red" strokeWidth={3} aria-hidden="true" />
-            Primitive React Notes Manager
+            <NotebookPen />
+            Notes Manager
           </Navbar.Brand>
 
-          <Button>New Note</Button>
+          <Button type="button" onClick={openEditor}>
+            New Note
+          </Button>
         </Container>
       </Navbar>
 
